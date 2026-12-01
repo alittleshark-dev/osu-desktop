@@ -1,0 +1,12 @@
+[workspace]
+members = ["osu-core", "osu-cli"]
+resolver = "2"
+
+# 可选：统一版本号
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
