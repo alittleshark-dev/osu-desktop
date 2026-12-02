@@ -67,7 +67,7 @@ const MOD_TABLE: &[(&str, &str)] = &[
     ("Cinema", "CM"),
     ("ScoreV2", "SV2"),
     ("TargetPractice", "TP"),
-    ("Traceable", "TR"),
+    ("Traceable", "TC"),
     ("KeyCount9", "9K"),
     ("KeyCount8", "8K"),
     ("KeyCount7", "7K"),
