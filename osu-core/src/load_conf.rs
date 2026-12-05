@@ -1,3 +1,4 @@
+use rosu_v2::model::GameMode;
 use serde::Deserialize;
 use std::fs;
 use std::path::PathBuf;
@@ -24,6 +25,8 @@ pub struct SessionConfig {
 pub struct UserConfig {
     /// 要查询的用户名
     pub username: Option<String>,
+    /// 选择模式
+    pub mode: Option<GameMode>,
     /// 是否显示排名信息
     pub show_rank: Option<bool>,
     pub show_pp: Option<bool>,
@@ -75,6 +78,8 @@ client_secret = ""
 [user]
 # 要查询的用户名
 username = ""
+# "osu" (戳泡泡), "taiko" (太鼓), "catch" (抓水果), "mania" (4567K)
+mode = "osu"
 # 控制开关
 show_rank = true
 # 显示总pp分

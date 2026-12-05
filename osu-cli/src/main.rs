@@ -132,7 +132,7 @@ async fn main() {
                 Err(e) => eprintln!("获取数据失败: {}", e),
             }
         }
-                Commands::Info => {
+        Commands::Info => {
             let result = load_local_data();
             match result {
                 Ok(data) => {
@@ -140,6 +140,30 @@ async fn main() {
                     let name = u.username.as_deref().unwrap_or("N/A");
                     println!("Username : {}", name);
 
+                    let mode = data.get("usermode");
+
+                    let mode_display = match mode {
+                        // 哪天突然修好了这里就不用改了
+                        Some(v) if v.is_string() => match v.as_str().unwrap_or("") {
+                            "osu" => "osu!std",
+                            "taiko" => "osu!taiko",
+                            "catch" => "osu!catch",
+                            "mania" => "osu!mania",
+                            other => other,
+                        },
+                        // 修好了哪天说不定又变成数字了
+                        Some(v) if v.is_number() => match v.as_u64().unwrap_or(0) {
+                            0 => "osu!std",
+                            1 => "osu!taiko",
+                            2 => "osu!catch",
+                            3 => "osu!mania",
+                            _ => "unknown",
+                        },
+                        _ => "unknown",
+                    };
+                    
+                    println!("Mode     : {}", mode_display);
+                    
                     if u.show_country.unwrap_or(true) {
                         let country = data
                             .get("country")
@@ -223,7 +247,7 @@ async fn main() {
                     }
                 }
                 Err(e) => {
-                    eprintln!("读取本地数据失败: {}", e);
+                        eprintln!("读取本地数据失败: {}", e);
                 }
             }
         }

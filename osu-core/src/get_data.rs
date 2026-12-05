@@ -3,13 +3,12 @@ use serde::Serialize;
 use crate::load_conf::AppConfig;
 use std::fs;
 
-// 用于写入 data.json 的顶层结构
 #[derive(Debug, Serialize)]
 pub struct UserData {
     pub username: String,
+    pub usermode: GameMode,
     pub country: String,
     pub avatar_url: String,
-    // 修正：一个用户只有一个排名，不是 Vec
     pub rank: Rank,
     pub pp: Option<f32>,
     pub level: Option<f32>,
@@ -63,12 +62,14 @@ pub async fn get_data(config: &AppConfig) -> Result<(), String> {
         .user(username)
         .await
         .map_err(|e| format!("无法获取用户信息: {}", e))?;
+    
+    let user_mode = config.user.mode.unwrap_or(GameMode::Osu);
 
     let limit = config.user.best_limit.unwrap_or(20) as usize;
 
     let scores = osu
         .user_scores(username)
-        .mode(GameMode::Osu)
+        .mode(config.user.mode.unwrap_or(GameMode::Osu))
         .best()
         .limit(limit)
         .await
@@ -123,6 +124,7 @@ pub async fn get_data(config: &AppConfig) -> Result<(), String> {
 
     let data = UserData {
         username: user_info.username.to_string(),
+        usermode: user_mode,
         country: user_info.country_code.to_string(),
         avatar_url: user_info.avatar_url.clone(),
         rank: Rank {
